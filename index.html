@@ -192,7 +192,7 @@
    source=source.replace(/<head([^>]*)>/i,'<head$1><base href="https://stefanopollina.github.io/foldspace/">');
    // Just the synth: the site header and the intro hero are hidden (the Foldspace environment page comes later).
    if(source.split('</'+'head>').length!==2)throw Error('Could not find the head of the instrument page.');
-   source=source.replace('</'+'head>','<style id="synth-only">body>header,main>section.intro{display:none!important}main{padding-top:18px}</'+'style></'+'head>');
+   source=source.replace('</'+'head>','<style id="synth-only">body>header,main>section.intro,body>footer{display:none!important}html,body{background:#192c25!important}main{max-width:none!important;margin:0!important;padding:0!important}main>.instrument{border-radius:0!important;border:0!important;box-shadow:none!important;margin:0!important}</'+'style></'+'head>');
    document.open();document.write(source);document.close();
  }catch(error){status.textContent='Could not prepare the prototype: '+error.message+'\n\nThe original live instrument is unchanged.\nAn internet connection and browser access to raw.githubusercontent.com are required.';}
 })();
