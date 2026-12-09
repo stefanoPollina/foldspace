@@ -2,6 +2,22 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Indras Net · Hexagonal Manifold + Full-Circle Harmonic Table</title>
 <style>html,body{margin:0;min-height:100%;background:#12231e;color:#d7ebd4;font-family:system-ui,sans-serif}main{max-width:730px;margin:12vh auto;padding:28px}h1{font-weight:500;letter-spacing:.03em}p{line-height:1.6}#status{white-space:pre-wrap;color:#c2d6b8;padding:18px;background:#1b312a;border:1px solid #446552;border-radius:10px}</style></head>
 <body><main><h1>Indras Net · Hexagonal Manifold + Full-Circle Harmonic Table</h1><p>Two independent play states: <b>Immersive · Hexagonal Manifold</b> retains the concentric 37-pad octave instrument. <b>Harmonic Table · Tonnetz</b> adds a full-circle, edge-to-edge isomorphic hex grid (every pad lit), with vertical fifths (+7), up-right major thirds (+4), up-left minor thirds (+3), absolute MIDI pitches and scale-based colours. Traditional Tonnetz stays static; Sound Reactive has distinct spectrum-driven rings. <b>Saved sounds</b> lets players save, reload, export and import their own sound configurations. This local prototype does not modify GitHub.</p><div id="status">Loading original instrument...</div></main>
+<script type="text/plain" id="fitAddon">
+// Fit: the whole instrument (keyboard included) is laid out at a fixed design width and scaled to fit the window it is in.
+(function(){
+ var D=1400,M=760;
+ function el(){return document.getElementById('instrumentShell')}
+ function fit(){
+  var s=el(),m=document.querySelector('main'),r=document.documentElement;if(!s||!m)return;
+  if(innerWidth<M){s.style.width='';s.style.transform='';m.style.width='';m.style.height='';r.classList.remove('fs-fit');return}
+  r.classList.add('fs-fit');s.style.width=D+'px';
+  var h=s.offsetHeight,k=Math.min(innerWidth/D,innerHeight/h);
+  s.style.transform='scale('+k+')';m.style.width=Math.floor(D*k)+'px';m.style.height=Math.floor(h*k)+'px';
+ }
+ addEventListener('resize',fit);addEventListener('load',fit);setTimeout(fit,300);setTimeout(fit,1200);
+ document.addEventListener('DOMContentLoaded',function(){fit();try{new ResizeObserver(function(){requestAnimationFrame(fit)}).observe(el())}catch(e){}});
+})();
+</script>
 <script type="text/plain" id="savedSoundsAddon">
 'use strict';
 // Saved sounds: capture and restore a player's own sound configuration.
@@ -192,7 +208,8 @@
    source=source.replace(/<head([^>]*)>/i,'<head$1><base href="https://stefanopollina.github.io/foldspace/">');
    // Just the synth: the site header and the intro hero are hidden (the Foldspace environment page comes later).
    if(source.split('</'+'head>').length!==2)throw Error('Could not find the head of the instrument page.');
-   source=source.replace('</'+'head>','<style id="synth-only">body>header,main>section.intro,body>footer{display:none!important}html,body{background:#192c25!important}main{max-width:none!important;margin:0!important;padding:0!important}main>.instrument{border-radius:0!important;border:0!important;box-shadow:none!important;margin:0!important}</'+'style></'+'head>');
+   source=source.replace('</'+'head>','<style id="synth-only">body>header,main>section.intro,body>footer{display:none!important}html,body{background:#192c25!important}main{max-width:none!important;margin:0!important;padding:0!important}main>.instrument{border-radius:0!important;border:0!important;box-shadow:none!important;margin:0!important}html.fs-fit,html.fs-fit body{overflow:hidden!important;height:100%}html.fs-fit main{margin:0 auto!important;overflow:hidden}html.fs-fit #instrumentShell{transform-origin:0 0;height:auto!important;min-height:0!important}</'+'style></'+'head>');
+   source=source.replace('</'+'head>','<'+'script>'+document.getElementById('fitAddon').textContent+'</'+'script></'+'head>');
    document.open();document.write(source);document.close();
  }catch(error){status.textContent='Could not prepare the prototype: '+error.message+'\n\nThe original live instrument is unchanged.\nAn internet connection and browser access to raw.githubusercontent.com are required.';}
 })();
