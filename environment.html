@@ -5,78 +5,96 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Foldspace | Sound for the spaces we hold</title>
 <meta name="description" content="Foldspace: instruments and songs for playing together in circles and gatherings. Sacred geometry, resonance and rhythm, made to ground and restore. Part of Continuum.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@300;400&display=swap">
 <style>
-:root{--sand:#d8d1c1;--paper:#f7f4ed;--card:#faf6ed;--ink:#34483f;--soft:#5d6b62;--gold:#c7bda7;--goldd:#a8956a;--night:#1b2420}
+:root{--sand:#d8d1c1;--paper:#f7f4ed;--card:#faf6ed;--well:#efe9da;--ink:#34483f;--soft:#5d6b62;--gold:#c7bda7;--goldd:#a8956a;--night:#1b2420;
+--title:'Hiragino Sans','Hiragino Kaku Gothic ProN','Noto Sans','Segoe UI',system-ui,sans-serif}
 *{box-sizing:border-box}
 body{margin:0;background:var(--sand);color:var(--ink);font-family:Georgia,'Times New Roman',serif;-webkit-font-smoothing:antialiased}
 a{color:inherit}
-.book{max-width:1160px;margin:0 auto;background:var(--paper);padding:0 clamp(20px,4vw,56px) 48px;min-height:100vh}
+.book{max-width:1360px;margin:0 auto;background:var(--paper);padding:0 clamp(20px,4vw,60px) 48px}
 nav{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px 24px;padding:22px 0 14px;border-bottom:1px solid var(--gold);font-size:15px}
 nav a{text-underline-offset:4px}
-.title{padding:30px 0 22px;display:flex;justify-content:space-between;align-items:flex-end;gap:30px;border-bottom:1px solid var(--gold)}
-h1{font-weight:400;font-size:clamp(34px,4vw,52px);line-height:1.05;margin:0}
-.sub{font-style:italic;font-size:17px;color:var(--soft);margin:8px 0 0}
-.title p.lead{max-width:360px;font-size:15px;line-height:1.7;margin:0;color:var(--soft)}
-h2{font-weight:400;font-size:clamp(24px,2.4vw,30px);margin:0 0 4px}
+h1,h2,h3{font-family:var(--title);font-weight:300;letter-spacing:.01em}
+.title{padding:36px 0 28px;display:flex;justify-content:space-between;align-items:flex-end;gap:30px;border-bottom:1px solid var(--gold)}
+h1{font-size:clamp(36px,4.2vw,56px);line-height:1;margin:0}
+.sub{font-style:italic;font-size:17px;color:var(--soft);margin:12px 0 0}
+.side{max-width:400px}
+.side p{font-size:15px;line-height:1.7;margin:0 0 18px;color:var(--soft)}
+.play{display:inline-flex;align-items:center;gap:10px;background:var(--ink);color:var(--paper);text-decoration:none;border-radius:999px;padding:11px 20px;font-size:15px}
+.play:hover{background:#26362f}
+.play i{font-style:normal;font-size:12px}
+.quiet{margin-left:16px;font-size:15px;text-underline-offset:4px}
+h2{font-size:clamp(24px,2.3vw,30px);margin:0 0 4px}
 .kicker{font-style:italic;color:var(--soft);font-size:15px;margin:0 0 18px}
-section{padding:34px 0 8px}
-.inst{display:grid;grid-template-columns:minmax(230px,.36fr) 1fr;gap:28px;align-items:start;border:1px solid var(--gold);border-radius:9px;background:var(--card);padding:22px;margin-bottom:16px}
-.head{display:flex;gap:14px;align-items:center;margin-bottom:12px}
+section{padding:36px 0 8px}
+.feature{border:1px solid var(--gold);border-radius:9px;background:var(--card);padding:22px;margin-bottom:16px}
+.feature .top{display:grid;grid-template-columns:minmax(260px,.9fr) 1.1fr auto;gap:28px;align-items:center;margin-bottom:18px}
+.head{display:flex;gap:14px;align-items:center}
 .icon{flex:none;width:44px;height:44px;border:1px solid var(--goldd);border-radius:50%;display:grid;place-items:center;color:var(--goldd)}
 .icon svg{width:26px;height:26px}
-.inst h3,.card h3{font-weight:700;font-size:18px;margin:0}
-.meta{font-size:14px;color:var(--soft);margin:2px 0 0}
-.inst p{font-size:15px;line-height:1.7;margin:0 0 10px}
-.inst p em{color:var(--soft)}
-.btn{display:inline-block;font-size:14px;text-underline-offset:4px;margin-right:14px}
-.visual{position:relative;aspect-ratio:16/10;border-radius:6px;background:radial-gradient(circle at 50% 45%,#2a3a33 0,var(--night) 62%,#121915 100%);overflow:hidden;border:1px solid #2f3d36}
+h3{font-size:20px;margin:0}
+.meta{font-size:14px;font-style:italic;color:var(--soft);margin:3px 0 0}
+.feature p{font-size:15px;line-height:1.7;margin:0}
+.feature p em{color:var(--soft)}
+.btn{display:inline-block;border:1px solid var(--ink);border-radius:999px;padding:8px 16px;font-size:14px;text-decoration:none;white-space:nowrap}
+.btn:hover{background:var(--ink);color:var(--paper)}
+.visual{position:relative;aspect-ratio:16/9;border-radius:6px;background:radial-gradient(circle at 50% 45%,#2a3a33 0,var(--night) 62%,#121915 100%);overflow:hidden;border:1px solid #2f3d36}
 .visual iframe{position:absolute;left:0;top:0;border:0;transform-origin:0 0;filter:saturate(.6) sepia(.14) brightness(1.03)}
-.activate{position:absolute;inset:0;display:flex;flex-direction:column;gap:10px;align-items:center;justify-content:center;color:#efe9da;font:italic 17px Georgia,serif;background:none;border:0;cursor:pointer}
-.activate span{font:13px Georgia,serif;font-style:normal;border-bottom:1px solid #c7bda7;padding-bottom:2px}
-.cards{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.card{border:1px solid var(--gold);border-radius:9px;background:var(--card);padding:16px 18px;display:flex;gap:14px;align-items:center}
-.card p{margin:2px 0 0;font-size:14px;color:var(--soft);line-height:1.5}
-.origins{display:grid;grid-template-columns:.8fr 1.2fr;gap:30px;border-top:1px solid var(--gold);margin-top:20px;padding-top:30px}
+.pair{display:grid;grid-template-columns:minmax(260px,.8fr) 1.2fr;gap:28px;align-items:center}
+.visual.waiting{background:var(--well);border:1px dashed var(--goldd);aspect-ratio:16/8}
+.activate{position:absolute;inset:0;display:flex;flex-direction:column;gap:12px;align-items:center;justify-content:center;color:var(--ink);font:italic 17px Georgia,serif;background:none;border:0;cursor:pointer}
+.activate .icon{width:56px;height:56px}
+.activate span{font:14px Georgia,serif;font-style:normal;border:1px solid var(--ink);border-radius:999px;padding:7px 14px}
+.activate:hover span{background:var(--ink);color:var(--paper)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.card{border:1px solid var(--gold);border-radius:9px;background:var(--card);padding:18px;display:flex;gap:14px;align-items:flex-start}
+.card h3{font-size:17px}
+.card p{margin:4px 0 0;font-size:14px;color:var(--soft);line-height:1.55}
+.origins{display:grid;grid-template-columns:.8fr 1.2fr;gap:30px;border-top:1px solid var(--gold);margin-top:26px;padding-top:30px}
 .origins p{font-size:15px;line-height:1.75;margin:0 0 12px}
 .note{font-size:13px;font-style:italic;color:var(--soft);border-top:1px solid var(--gold);margin-top:30px;padding-top:16px}
 footer{text-align:center;font-size:13px;color:var(--soft);padding:18px 20px 30px}
 footer a{text-underline-offset:3px}
-@media (max-width:820px){.title,.origins{display:block}.title p.lead{margin-top:14px}.inst{grid-template-columns:1fr}.cards{grid-template-columns:1fr}}
+@media (max-width:900px){.feature .top .btn{justify-self:start}nav{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;gap:20px;font-size:14px;scrollbar-width:none}nav a{white-space:nowrap}.title,.origins{display:block}.side{margin-top:18px}.feature .top,.pair{grid-template-columns:1fr;gap:14px}.cards{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <div class="book">
-<nav aria-label="Main navigation"><a href="#instruments">Instruments</a><a href="#songs">Songs</a><a href="#origins">Origins</a><a href="#coming">Taking shape</a><a href="https://stefanopollina.github.io/conttinuum_landingpage/" target="_blank" rel="noopener">Continuum ↗</a></nav>
+<nav aria-label="Main navigation"><a href="#instruments">Instruments</a><a href="#coming">Coming to the circle</a><a href="#origins">Origins</a><a href="https://stefanopollina.github.io/conttinuum_landingpage/" target="_blank" rel="noopener">Continuum ↗</a></nav>
 
 <div class="title"><div><h1>Foldspace</h1><p class="sub">Sound for the spaces we hold</p></div>
-<p class="lead">Instruments and songs for playing together in circles and gatherings. Sacred geometry, resonance and rhythm, made to ground and restore.</p></div>
+<div class="side"><p>Instruments and songs for playing together in circles and gatherings. Sacred geometry, resonance and rhythm, made to ground and restore.</p>
+<a class="play" href="#instruments"><i>▶</i> Play Indra’s Net</a><a class="quiet" href="#origins">Where it began</a></div></div>
 
 <section id="instruments">
 <h2>Instruments</h2><p class="kicker">Each one a way into the same space.</p>
 
-<div class="inst">
-<div><div class="head"><div class="icon"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M16 4l10.4 6v12L16 28 5.6 22V10z"/><path d="M16 4v24M5.6 10l20.8 12M26.4 10L5.6 22"/></svg></div>
-<div><h3>Indra’s Net</h3><p class="meta">A study in liquid geometry</p></div></div>
-<p>Sound takes the strange way home. A non-Euclidean hybrid synthesizer: glassy harmonics, bent echoes, dripping filters.</p>
-<p><em>Get a little lost in the signal.</em></p>
-<a class="btn" href="https://stefanopollina.github.io/foldspace/" target="_blank" rel="noopener">Open Indra’s Net ↗</a></div>
-<div class="visual" data-live data-src="https://stefanopollina.github.io/foldspace/#instrument" data-title="Indra’s Net, live instrument"><button class="activate" type="button">Indra’s Net<span>wake the instrument</span></button></div>
+<div class="feature">
+<div class="top">
+<div class="head"><div class="icon"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M16 4l10.4 6v12L16 28 5.6 22V10z"/><path d="M16 4v24M5.6 10l20.8 12M26.4 10L5.6 22"/></svg></div><div><h3>Indra’s Net</h3><p class="meta">A study in liquid geometry</p></div></div>
+<p>Sound takes the strange way home. A non-Euclidean hybrid synthesizer: glassy harmonics, bent echoes, dripping filters. <em>Get a little lost in the signal.</em></p>
+<a class="btn" href="https://stefanopollina.github.io/foldspace/" target="_blank" rel="noopener">Open full screen ↗</a>
+</div>
+<div class="visual" data-live data-src="https://stefanopollina.github.io/foldspace/#instrument" data-title="Indra’s Net, live instrument"><button class="activate" type="button">Indra’s Net<span>Wake the instrument</span></button></div>
 </div>
 
-<div class="inst">
-<div><div class="head"><div class="icon"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M6 14h20c0 6-4.5 10-10 10S6 20 6 14z"/><path d="M11 9c1-2 3-2 4 0M17 7c1-2 3-2 4 0"/></svg></div>
-<div><h3>Resonant Elements</h3><p class="meta">Bowls, gongs, drums and chimes</p></div></div>
-<p>Singing bowl, gong, frame drum, ocean drum, rainstick, handpan, kalimba, wind chimes and tingsha, physically modelled and played live.</p>
-<p><em>Struck, rubbed, scraped and breathed into a shared space.</em></p>
-<a class="btn" href="https://stefanopollina.github.io/resonant_elements/" target="_blank" rel="noopener">Open Resonant Elements ↗</a></div>
-<div class="visual" data-src="https://stefanopollina.github.io/resonant_elements/" data-title="Resonant Elements, live instrument"><button class="activate" type="button">Resonant Elements<span>wake the instrument</span></button></div>
+<div class="feature pair">
+<div><div class="head"><div class="icon"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M6 14h20c0 6-4.5 10-10 10S6 20 6 14z"/><path d="M11 9c1-2 3-2 4 0M17 7c1-2 3-2 4 0"/></svg></div><div><h3>Resonant Elements</h3><p class="meta">Bowls, gongs, drums and chimes</p></div></div>
+<p style="margin-top:14px">Singing bowl, gong, frame drum, ocean drum, rainstick, handpan, kalimba, wind chimes and tingsha, physically modelled and played live. <em>Struck, rubbed, scraped and breathed into a shared space.</em></p>
+<p style="margin-top:16px"><a class="btn" href="https://stefanopollina.github.io/resonant_elements/" target="_blank" rel="noopener">Open Resonant Elements ↗</a></p></div>
+<div class="visual waiting" data-src="https://stefanopollina.github.io/resonant_elements/" data-title="Resonant Elements, live instrument"><button class="activate" type="button"><div class="icon"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M6 14h20c0 6-4.5 10-10 10S6 20 6 14z"/><path d="M11 9c1-2 3-2 4 0M17 7c1-2 3-2 4 0"/></svg></div>Resonant Elements<span>Wake the instrument</span></button></div>
 </div>
 </section>
 
-<section id="songs">
-<h2>Songs</h2><p class="kicker">Something to sing while you play.</p>
+<section id="coming">
+<h2>Coming to the circle</h2><p class="kicker">Songs and instruments taking shape.</p>
 <div class="cards">
-<div class="card"><div class="icon"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M16 9c-3-2-7-2-10-1v16c3-1 7-1 10 1 3-2 7-2 10-1V8c-3-1-7-1-10 1z"/><path d="M16 9v16"/></svg></div><div><h3>The Living Songbook</h3><p>Sacred songs, chants and collective music-making. In development.</p></div></div>
+<div class="card"><div class="icon"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M16 9c-3-2-7-2-10-1v16c3-1 7-1 10 1 3-2 7-2 10-1V8c-3-1-7-1-10 1z"/><path d="M16 9v16"/></svg></div><div><h3>The Living Songbook</h3><p>Sacred songs, chants and collective music-making, to sing while you play.</p></div></div>
+<div class="card"><div class="icon"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.1"><circle cx="12" cy="16" r="6"/><circle cx="20" cy="16" r="6"/></svg></div><div><h3>Shared play</h3><p>Instruments that listen to each other, so a circle can shape one sound.</p></div></div>
+<div class="card"><div class="icon"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M4 16c3-5 6-5 9 0s6 5 9 0 4-4 6-2"/></svg></div><div><h3>Breath and pulse</h3><p>Slow, evolving tones and rhythms that settle a room.</p></div></div>
 </div>
 </section>
 
@@ -86,21 +104,13 @@ footer a{text-underline-offset:3px}
 <p>Foldspace gives that work room to unfold, adding geometry, resonance and instruments made to be played together.</p></div>
 </div>
 
-<section id="coming">
-<h2>Taking shape</h2><p class="kicker">New instruments appear here as they become playable.</p>
-<div class="cards">
-<div class="card"><div class="icon"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.1"><circle cx="12" cy="16" r="6"/><circle cx="20" cy="16" r="6"/></svg></div><div><h3>Shared play</h3><p>Instruments that listen to each other, so a circle can shape one sound.</p></div></div>
-<div class="card"><div class="icon"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M4 16c3-5 6-5 9 0s6 5 9 0 4-4 6-2"/></svg></div><div><h3>Breath and pulse</h3><p>Slow, evolving tones and rhythms that settle a room.</p></div></div>
-</div>
-</section>
-
 <p class="note">An artistic space for contemplative listening and playing, not a clinical or therapeutic service.</p>
 </div>
 <footer>Foldspace is part of <a href="https://stefanopollina.github.io/conttinuum_landingpage/" target="_blank" rel="noopener">Continuum</a>. Everything here is free · <a href="https://ko-fi.com/continuum_mosaic" target="_blank" rel="noopener">support on Ko-fi ↗</a></footer>
 <script>
 (function(){var VW=1440;
 function size(v){var f=v.querySelector('iframe');if(!f)return;var w=v.clientWidth,h=v.clientHeight,k=w/VW;f.style.width=VW+'px';f.style.height=Math.round(h/k)+'px';f.style.transform='scale('+k+')'}
-document.querySelectorAll('.visual').forEach(function(v){var a=v.querySelector('.activate');a.addEventListener('click',function(){var f=document.createElement('iframe');f.src=v.dataset.src;f.title=v.dataset.title;f.allow='autoplay; fullscreen; midi';a.remove();v.insertBefore(f,v.firstChild);size(v)})});
+document.querySelectorAll('.visual').forEach(function(v){var a=v.querySelector('.activate');a.addEventListener('click',function(){var f=document.createElement('iframe');f.src=v.dataset.src;f.title=v.dataset.title;f.allow='autoplay; fullscreen; midi';a.remove();v.classList.remove('waiting');v.style.aspectRatio='16/9';v.insertBefore(f,v.firstChild);size(v)})});
 addEventListener('resize',function(){document.querySelectorAll('.visual').forEach(size)});
 var live=document.querySelector('.visual[data-live] .activate');if(live)live.click()})();
 </script>
