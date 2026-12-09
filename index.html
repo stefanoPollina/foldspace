@@ -210,6 +210,8 @@
    if(source.split('</'+'head>').length!==2)throw Error('Could not find the head of the instrument page.');
    source=source.replace('</'+'head>','<style id="synth-only">body>header,main>section.intro,body>footer{display:none!important}html,body{background:#192c25!important}main{max-width:none!important;margin:0!important;padding:0!important}main>.instrument{border-radius:0!important;border:0!important;box-shadow:none!important;margin:0!important}html.fs-fit,html.fs-fit body{overflow:hidden!important;height:100%}html.fs-fit main{margin:0 auto!important;overflow:hidden}html.fs-fit #instrumentShell{transform-origin:0 0;height:auto!important;min-height:0!important}.control small{font-size:11px!important;line-height:1.35;margin-top:6px}</'+'style></'+'head>');
    source=source.replace('</'+'head>','<'+'script>'+document.getElementById('fitAddon').textContent+'</'+'script></'+'head>');
+   // The synth's own name in its header and tab: Indra's Net.
+   source=source.replace('<i></i> FOLDSPACE <span> / HYBRID ENGINE</span>','<i></i> INDRA\u2019S NET <span> / HYBRID ENGINE</span>').replace('<title>FOLDSPACE · Liquid geometry synthesizer','<title>Indra\u2019s Net · Liquid geometry synthesizer');
    document.open();document.write(source);document.close();
  }catch(error){status.textContent='Could not prepare the prototype: '+error.message+'\n\nThe original live instrument is unchanged.\nAn internet connection and browser access to raw.githubusercontent.com are required.';}
 })();
