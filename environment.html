@@ -31,7 +31,9 @@ h1 span{color:var(--olive)}
 .btn{display:inline-flex;align-items:center;height:32px;padding:0 14px;border-radius:999px;border:1px solid var(--rule);text-decoration:none;font:600 11px 'DM Sans',sans-serif;letter-spacing:.3px}
 .btn.lime{background:var(--lime);border-color:var(--lime);color:#22332b}
 .btn:hover{filter:brightness(1.04)}
-.pane{background:var(--pane);color:var(--pink);border-radius:12px;padding:clamp(24px,3vw,40px);margin-bottom:18px;box-shadow:0 12px 24px #1f302619}
+.pane{background:var(--pane);color:var(--pink);padding:clamp(24px,3vw,40px);border-top:1px solid var(--pline)}
+.panes{border-radius:12px;overflow:hidden;box-shadow:0 12px 24px #1f302619}
+.panes>.pane:first-child,.panes>div:first-child>.pane:first-child{border-top:0}
 .pane .eyebrow{color:var(--mute)}
 .pane .btn{border-color:var(--pline);color:var(--pink)}
 .pane .btn.lime{color:#132219;border-color:var(--lime)}
@@ -73,6 +75,7 @@ footer a{text-underline-offset:4px}
 <div><p>An interactive environment for playing together in circles and gatherings.<br>Sacred geometry, resonance and rhythm.<br><span>Made to ground and restore.</span></p>
 <div class="btns"><a class="btn lime" href="#instruments">Enter the space</a><a class="btn" href="#origins">Where it began</a></div></div></section>
 
+<div class="panes">
 <div id="instruments">
 <div class="pane inst">
 <div><div class="eyebrow">01 / Indra’s Net</div><span class="status">Experimental</span>
@@ -109,7 +112,8 @@ footer a{text-underline-offset:4px}
 <div><h3>New geometries</h3><p>More ways to turn pattern and form into harmony.</p></div>
 </div>
 </div>
-<p class="note">An artistic space for contemplative listening and playing, not a clinical or therapeutic service.</p>
+</div>
+<p class="note" style="margin-top:14px">An artistic space for contemplative listening and playing, not a clinical or therapeutic service.</p>
 </main>
 
 <footer><p>Foldspace is part of <a href="https://stefanopollina.github.io/conttinuum_landingpage/" target="_blank" rel="noopener">Continuum</a>: independent instruments, made by ear and shared openly. Everything here is free. If it’s useful to you, you can <a href="https://ko-fi.com/continuum_mosaic" target="_blank" rel="noopener">support development on Ko-fi ↗</a></p><span>© 2026 Foldspace · Instruments by Stefano</span></footer>
