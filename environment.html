@@ -7,22 +7,22 @@
 <meta name="description" content="Foldspace: instruments and songs for playing together in circles and gatherings. Sacred geometry, resonance and rhythm, made to ground and restore. Part of Continuum.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@600&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300;1,6..72,400&family=Noto+Sans:wght@300;400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Space+Grotesk:wght@400;500;700&display=swap">
 <style>
 :root{--sand:#dcdacb;--paper:#f2f1e8;--card:#f7f6ee;--well:#e9eadd;--ink:#25392f;--soft:#5b6b60;--gold:#c9c6aa;--goldd:#8b9e53;--night:#172923;--lime:#d5ed8a;--olive:#8b9e53;
---title:'Hiragino Sans','Hiragino Kaku Gothic ProN','Noto Sans','Segoe UI',system-ui,sans-serif}
+--title:'Space Grotesk',sans-serif}
 *{box-sizing:border-box}
-body{margin:0;background:var(--sand);color:var(--ink);font-family:'Newsreader',Georgia,serif;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--sand);color:var(--ink);font-family:'DM Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 a{color:inherit}
 .book{max-width:1360px;margin:0 auto;background:var(--paper);padding:0 clamp(20px,4vw,60px) 48px}
 .bar{display:flex;align-items:center;gap:30px;padding:22px 0 14px;border-bottom:1px solid var(--gold)}nav{display:flex;justify-content:flex-end;flex:1;flex-wrap:wrap;gap:10px 30px;font-size:15px}
 nav a{text-underline-offset:4px}
-h1{font-family:var(--title);font-weight:300;letter-spacing:.01em}h2,h3{font-weight:300}h3{font-weight:400}.card h3{font-weight:400}
+h1,h2,h3{font-family:var(--title);font-weight:500}h1{letter-spacing:-2px}h2{letter-spacing:-.8px}h3{letter-spacing:-.3px}
 .title{padding:36px 0 28px;display:flex;justify-content:space-between;align-items:flex-end;gap:30px;border-bottom:1px solid var(--gold)}
 h1{font-size:clamp(36px,4.2vw,56px);line-height:1;margin:0}
 .sub{font-style:italic;font-size:17px;color:var(--soft);margin:12px 0 0}
 .side{max-width:400px}
-.side p{font-size:15px;line-height:1.7;margin:0 0 18px;color:var(--soft)}
+.side p{font-size:15px;line-height:1.7;margin:0;color:var(--soft)}
 .play{display:inline-flex;align-items:center;gap:10px;background:var(--night);color:#edf5c9;text-decoration:none;border-radius:999px;padding:11px 20px;font-size:15px}
 .play:hover{background:#0f1d18}
 .play i{font-style:normal;font-size:12px;color:var(--lime)}
@@ -45,9 +45,9 @@ h3{font-size:20px;margin:0}
 .visual iframe{position:absolute;left:0;top:0;border:0;transform-origin:0 0;filter:saturate(.85)}
 .pair{display:grid;grid-template-columns:minmax(260px,.8fr) 1.2fr;gap:28px;align-items:center}
 .visual.waiting{background:var(--well);border:1px dashed var(--goldd);aspect-ratio:16/8}
-.activate{position:absolute;inset:0;display:flex;flex-direction:column;gap:12px;align-items:center;justify-content:center;color:var(--ink);font:italic 17px 'Newsreader',Georgia,serif;background:none;border:0;cursor:pointer}
+.activate{position:absolute;inset:0;display:flex;flex-direction:column;gap:12px;align-items:center;justify-content:center;color:var(--ink);font:500 17px 'Space Grotesk',sans-serif;background:none;border:0;cursor:pointer}
 .activate .icon{width:56px;height:56px}
-.activate span{font:14px 'Newsreader',Georgia,serif;font-style:normal;border:1px solid var(--ink);border-radius:999px;padding:7px 14px}
+.activate span{font:500 13px 'DM Sans',sans-serif;font-style:normal;border:1px solid var(--ink);border-radius:999px;padding:7px 14px}
 .activate:hover span{background:var(--ink);color:var(--paper)}
 .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
 .card{border:1px solid var(--gold);border-radius:9px;background:var(--card);padding:18px;display:flex;gap:14px;align-items:flex-start}
@@ -77,8 +77,7 @@ h1 span{color:var(--olive)}
 <div class="bar"><a class="brand" href="#top" aria-label="Foldspace home"><b>⌘</b>FOLDSPACE</a><nav aria-label="Main navigation"><a href="#instruments">Instruments</a><a href="#coming">Coming to the circle</a><a href="#origins">Origins</a><a href="https://stefanopollina.github.io/conttinuum_landingpage/" target="_blank" rel="noopener">Continuum ↗</a></nav></div>
 
 <div class="title" id="top"><div><p class="eyebrow">Part of Continuum · Environment / 001</p><h1>Foldspace<span>.</span></h1><p class="sub">Sound for the spaces we hold</p></div>
-<div class="side"><p>Instruments and songs for playing together in circles and gatherings. Sacred geometry, resonance and rhythm, made to ground and restore.</p>
-<a class="play" href="#instruments"><i>▶</i> Play Indra’s Net</a><a class="quiet" href="#origins">Where it began</a></div></div>
+<div class="side"><p>Instruments and songs for playing together in circles and gatherings. Sacred geometry, resonance and rhythm, made to ground and restore.</p></div></div>
 
 <section id="instruments">
 <p class="eyebrow">01</p><h2>Instruments</h2><p class="kicker">Each one a way into the same space.</p>
