@@ -136,7 +136,7 @@ html[data-fs=night] .fs-toggle .moon{display:none}html[data-fs=night] .fs-toggle
 <p>Singing bowl, gong, frame drum, ocean drum, rainstick, handpan, kalimba, wind chimes and tingsha, physically modelled and played live. <em>Struck, rubbed, scraped and breathed into a shared space.</em></p>
 <a class="btn" href="https://stefanopollina.github.io/resonant_elements/" target="_blank" rel="noopener">Open full screen ↗</a>
 </div>
-<div class="visual waiting" data-src="https://stefanopollina.github.io/resonant_elements/" data-title="Resonant Elements, live instrument"><button class="activate" type="button"><div class="icon"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M6 14h20c0 6-4.5 10-10 10S6 20 6 14z"/><path d="M11 9c1-2 3-2 4 0M17 7c1-2 3-2 4 0"/></svg></div>Resonant Elements<span>Wake the instrument</span></button></div>
+<div class="visual waiting" data-live data-src="https://stefanopollina.github.io/resonant_elements/" data-title="Resonant Elements, live instrument"><button class="activate" type="button"><div class="icon"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M6 14h20c0 6-4.5 10-10 10S6 20 6 14z"/><path d="M11 9c1-2 3-2 4 0M17 7c1-2 3-2 4 0"/></svg></div>Resonant Elements<span>Wake the instrument</span></button></div>
 </div>
 </section>
 
@@ -159,7 +159,7 @@ html[data-fs=night] .fs-toggle .moon{display:none}html[data-fs=night] .fs-toggle
 function size(v){var f=v.querySelector('iframe');if(!f)return;var w=v.clientWidth,h=v.clientHeight,k=w/VW;f.style.width=VW+'px';f.style.height=Math.round(h/k)+'px';f.style.transform='scale('+k+')'}
 document.querySelectorAll('.visual').forEach(function(v){var a=v.querySelector('.activate');a.addEventListener('click',function(){var f=document.createElement('iframe');f.src=v.dataset.src;f.title=v.dataset.title;f.allow='autoplay; fullscreen; midi';a.remove();v.classList.remove('waiting');v.style.aspectRatio='16/9';v.insertBefore(f,v.firstChild);size(v)})});
 addEventListener('resize',function(){document.querySelectorAll('.visual').forEach(size)});
-var live=document.querySelector('.visual[data-live] .activate');if(live)live.click()})();
+document.querySelectorAll('.visual[data-live] .activate').forEach(function(a){a.click()})})();
 </script>
 <script>(function(){var b=document.getElementById('fs-toggle'),r=document.documentElement;function sync(){var n=r.getAttribute('data-fs')==='night';b.setAttribute('aria-label',n?'Day mode':'Night mode');b.setAttribute('aria-pressed',n?'true':'false')}b.addEventListener('click',function(){var t=r.getAttribute('data-fs')==='night'?'day':'night';r.setAttribute('data-fs',t);try{localStorage.setItem('foldspace-theme',t)}catch(e){}sync()});sync()})();</script></body>
 </html>
